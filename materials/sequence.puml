@@ -1,0 +1,32 @@
+@startuml
+hide footbox
+actor "Тьютор" as Tutor
+participant "Кабинет и API" as API
+database "SQLite" as DB
+participant "Обработчик" as Worker
+participant "Имитация уведомлений" as Notify
+Tutor -> API: GET /cases/CASE-001
+API -> DB: Проверить роль и закрепление; прочитать кейс
+DB --> API: version=1, R1, fresh
+API --> Tutor: Факты, сроки, источник, demo-v1
+Tutor -> API: POST support\nACT-001, expected_version=1, consultation, message
+API -> DB: Транзакция: проверка доступа, повтора, версии;\nSupportAction + Outbox + Case.version=2
+DB --> API: MSG-ACT-001 pending
+API --> Tutor: 201, предложение сохранено
+Worker -> DB: Взять pending MSG-ACT-001
+Worker -> Notify: POST /messages\nIdempotency-Key: MSG-ACT-001
+alt Подтверждение
+  Notify --> Worker: receipt_id=RCPT-001
+  Worker -> DB: delivered
+else Таймаут 2 секунды
+  Worker -> DB: pending, attempts+1, next_attempt_at\nNOTIFICATION_TIMEOUT
+end
+Tutor -> API: Повтор того же ACT-001 с тем же телом
+API -> DB: Проверить текущий доступ; найти выполненный action_id
+API --> Tutor: 200, прежнее действие и текущий статус
+note over Worker, Notify
+Повтор отправки — тот же message_id.
+Провайдер возвращает прежнюю квитанцию,
+даже если первый ответ потерялся.
+end note
+@enduml

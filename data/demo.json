@@ -1,0 +1,448 @@
+{
+  "fixture_version": "edu12-demo-v1",
+  "synthetic": true,
+  "clock": {
+    "now": "2026-12-10T10:00:00+03:00",
+    "timezone": "Europe/Moscow",
+    "frozen": true
+  },
+  "rules": {
+    "version": "demo-v1",
+    "r1_min_assignments": 2,
+    "r1_overdue_seconds_strictly_greater_than": 604800,
+    "r2_min_absences": 2,
+    "r2_window_seconds": 1209600,
+    "freshness_seconds_strictly_less_than": 86400
+  },
+  "accounts": [
+    {
+      "actor_id": "tutor_anna",
+      "role": "tutor",
+      "demo_password": "TutorAnna-demo-26"
+    },
+    {
+      "actor_id": "tutor_boris",
+      "role": "tutor",
+      "demo_password": "TutorBoris-demo-26"
+    },
+    {
+      "actor_id": "support_demo",
+      "role": "support",
+      "demo_password": "Support-demo-26"
+    }
+  ],
+  "students": [
+    {
+      "student_id": "ST-001",
+      "display_name": "Учебный студент 001"
+    },
+    {
+      "student_id": "ST-002",
+      "display_name": "Учебный студент 002"
+    }
+  ],
+  "courses": [
+    {
+      "course_id": "COURSE-01",
+      "name": "Анализ данных"
+    }
+  ],
+  "enrollments": [
+    {
+      "enrollment_id": "ENR-001",
+      "student_id": "ST-001",
+      "course_id": "COURSE-01"
+    },
+    {
+      "enrollment_id": "ENR-002",
+      "student_id": "ST-002",
+      "course_id": "COURSE-01"
+    }
+  ],
+  "assignments": [
+    {
+      "actor_id": "tutor_anna",
+      "enrollment_id": "ENR-001",
+      "valid_from": "2026-09-01T00:00:00+03:00",
+      "valid_to": "2027-01-01T00:00:00+03:00"
+    },
+    {
+      "actor_id": "tutor_boris",
+      "enrollment_id": "ENR-002",
+      "valid_from": "2026-09-01T00:00:00+03:00",
+      "valid_to": "2027-01-01T00:00:00+03:00"
+    }
+  ],
+  "external_ids": [
+    {
+      "source": "lms",
+      "local_id": "lms:101",
+      "student_id": "ST-001",
+      "verified": true
+    },
+    {
+      "source": "schedule",
+      "local_id": "schedule:101",
+      "student_id": "ST-001",
+      "verified": true
+    },
+    {
+      "source": "attendance",
+      "local_id": "attendance:901",
+      "student_id": "ST-001",
+      "verified": true
+    },
+    {
+      "source": "grades",
+      "local_id": "grades:501",
+      "student_id": "ST-001",
+      "verified": true
+    },
+    {
+      "source": "grades",
+      "local_id": "grades:502",
+      "student_id": "ST-002",
+      "verified": true
+    }
+  ],
+  "sources": [
+    {
+      "source": "lms",
+      "batch_id": "BASE-lms-01",
+      "last_full_sync_at": "2026-12-10T09:00:00+03:00",
+      "complete_until": "2026-12-10T09:00:00+03:00",
+      "complete": true
+    },
+    {
+      "source": "schedule",
+      "batch_id": "BASE-schedule-01",
+      "last_full_sync_at": "2026-12-10T09:00:00+03:00",
+      "complete_until": "2026-12-10T09:00:00+03:00",
+      "complete": true
+    },
+    {
+      "source": "attendance",
+      "batch_id": "BASE-attendance-01",
+      "last_full_sync_at": "2026-12-10T09:00:00+03:00",
+      "complete_until": "2026-12-10T09:00:00+03:00",
+      "complete": true
+    },
+    {
+      "source": "grades",
+      "batch_id": "BASE-grades-01",
+      "last_full_sync_at": "2026-12-10T09:00:00+03:00",
+      "complete_until": "2026-12-10T09:00:00+03:00",
+      "complete": true
+    }
+  ],
+  "baseline_events": [
+    {
+      "source": "lms",
+      "event_id": "LMS-001",
+      "local_student_id": "lms:101",
+      "course_id": "COURSE-01",
+      "fact_key": "assignment:HW-01",
+      "source_version": 1,
+      "event_time": "2026-12-10T09:00:00+03:00",
+      "payload": {
+        "kind": "assignment",
+        "assignment_id": "HW-01",
+        "mandatory": true,
+        "due_at": "2026-12-01T10:00:00+03:00",
+        "submitted": false
+      }
+    },
+    {
+      "source": "lms",
+      "event_id": "LMS-002",
+      "local_student_id": "lms:101",
+      "course_id": "COURSE-01",
+      "fact_key": "assignment:HW-02",
+      "source_version": 1,
+      "event_time": "2026-12-10T09:00:00+03:00",
+      "payload": {
+        "kind": "assignment",
+        "assignment_id": "HW-02",
+        "mandatory": true,
+        "due_at": "2026-12-02T10:00:00+03:00",
+        "submitted": false
+      }
+    },
+    {
+      "source": "lms",
+      "event_id": "LMS-003",
+      "local_student_id": "lms:101",
+      "course_id": "COURSE-01",
+      "fact_key": "activity:2026-12-09",
+      "source_version": 1,
+      "event_time": "2026-12-10T09:00:00+03:00",
+      "payload": {
+        "kind": "activity",
+        "event_count": 0,
+        "mandatory_lms_work": true
+      }
+    },
+    {
+      "source": "schedule",
+      "event_id": "SCH-001",
+      "local_student_id": "schedule:101",
+      "course_id": "COURSE-01",
+      "fact_key": "lesson:LESSON-01",
+      "source_version": 1,
+      "event_time": "2026-12-10T09:00:00+03:00",
+      "payload": {
+        "kind": "lesson",
+        "lesson_id": "LESSON-01",
+        "held_at": "2026-12-08T10:00:00+03:00",
+        "mandatory": true,
+        "cancelled": false
+      }
+    },
+    {
+      "source": "attendance",
+      "event_id": "ATT-001",
+      "local_student_id": "attendance:901",
+      "course_id": "COURSE-01",
+      "fact_key": "attendance:LESSON-01",
+      "source_version": 1,
+      "event_time": "2026-12-10T09:00:00+03:00",
+      "payload": {
+        "kind": "attendance",
+        "lesson_id": "LESSON-01",
+        "status": "present"
+      }
+    },
+    {
+      "source": "grades",
+      "event_id": "GR-001",
+      "local_student_id": "grades:501",
+      "course_id": "COURSE-01",
+      "fact_key": "grade:TEST-01",
+      "source_version": 1,
+      "event_time": "2026-12-10T09:00:00+03:00",
+      "payload": {
+        "kind": "grade",
+        "work_id": "TEST-01",
+        "score": 8,
+        "scale_max": 10,
+        "passing_score": 6,
+        "debt_open": false
+      }
+    },
+    {
+      "source": "grades",
+      "event_id": "GR-002",
+      "local_student_id": "grades:502",
+      "course_id": "COURSE-01",
+      "fact_key": "debt:TEST-02",
+      "source_version": 1,
+      "event_time": "2026-12-10T09:00:00+03:00",
+      "payload": {
+        "kind": "debt",
+        "work_id": "TEST-02",
+        "debt_open": true
+      }
+    }
+  ],
+  "scenarios": {
+    "duplicates": {
+      "description": "Подать LMS-002 повторно без изменения тела.",
+      "events": [
+        {
+          "source": "lms",
+          "event_id": "LMS-002",
+          "local_student_id": "lms:101",
+          "course_id": "COURSE-01",
+          "fact_key": "assignment:HW-02",
+          "source_version": 1,
+          "event_time": "2026-12-10T09:00:00+03:00",
+          "payload": {
+            "kind": "assignment",
+            "assignment_id": "HW-02",
+            "mandatory": true,
+            "due_at": "2026-12-02T10:00:00+03:00",
+            "submitted": false
+          }
+        }
+      ]
+    },
+    "out_of_order": {
+      "description": "Сначала актуальное исправление, затем старая версия и дубль. При базовой первой работе остается одно просроченное задание.",
+      "events": [
+        {
+          "source": "lms",
+          "event_id": "LMS-002-V2",
+          "local_student_id": "lms:101",
+          "course_id": "COURSE-01",
+          "fact_key": "assignment:HW-02",
+          "source_version": 2,
+          "event_time": "2026-12-10T09:00:00+03:00",
+          "payload": {
+            "kind": "assignment",
+            "assignment_id": "HW-02",
+            "mandatory": true,
+            "due_at": "2026-12-02T10:00:00+03:00",
+            "submitted": true,
+            "submitted_at": "2026-12-09T12:00:00+03:00"
+          }
+        },
+        {
+          "source": "lms",
+          "event_id": "LMS-002",
+          "local_student_id": "lms:101",
+          "course_id": "COURSE-01",
+          "fact_key": "assignment:HW-02",
+          "source_version": 1,
+          "event_time": "2026-12-10T09:00:00+03:00",
+          "payload": {
+            "kind": "assignment",
+            "assignment_id": "HW-02",
+            "mandatory": true,
+            "due_at": "2026-12-02T10:00:00+03:00",
+            "submitted": false
+          }
+        },
+        {
+          "source": "lms",
+          "event_id": "LMS-002",
+          "local_student_id": "lms:101",
+          "course_id": "COURSE-01",
+          "fact_key": "assignment:HW-02",
+          "source_version": 1,
+          "event_time": "2026-12-10T09:00:00+03:00",
+          "payload": {
+            "kind": "assignment",
+            "assignment_id": "HW-02",
+            "mandatory": true,
+            "due_at": "2026-12-02T10:00:00+03:00",
+            "submitted": false
+          }
+        }
+      ]
+    },
+    "unmapped_id": {
+      "description": "Не связывать автоматически, новый студент не создается.",
+      "events": [
+        {
+          "source": "lms",
+          "event_id": "UNMAPPED-001",
+          "local_student_id": "lms:unknown",
+          "course_id": "COURSE-01",
+          "fact_key": "assignment:HW-X",
+          "source_version": 1,
+          "event_time": "2026-12-10T09:00:00+03:00",
+          "payload": {
+            "kind": "assignment",
+            "assignment_id": "HW-X",
+            "mandatory": true,
+            "due_at": "2026-12-01T10:00:00+03:00",
+            "submitted": false
+          }
+        }
+      ]
+    },
+    "stale_lms": {
+      "description": "Новая полная партия LMS не пришла. Остальные источники обновлены, чтобы изолировать сбой LMS.",
+      "clock_now": "2026-12-11T09:00:00+03:00",
+      "refresh_other_sources_at": "2026-12-11T08:30:00+03:00",
+      "expected_rule_R1": "unknown",
+      "expected_case_status": "waiting_data"
+    },
+    "corrected_no_risk": {
+      "description": "Закрыть новый кейс только после полных свежих данных, когда все правила clear.",
+      "events": [
+        {
+          "source": "lms",
+          "event_id": "LMS-001-V2",
+          "local_student_id": "lms:101",
+          "course_id": "COURSE-01",
+          "fact_key": "assignment:HW-01",
+          "source_version": 2,
+          "event_time": "2026-12-10T09:00:00+03:00",
+          "payload": {
+            "kind": "assignment",
+            "assignment_id": "HW-01",
+            "mandatory": true,
+            "due_at": "2026-12-01T10:00:00+03:00",
+            "submitted": true,
+            "submitted_at": "2026-12-09T12:00:00+03:00"
+          }
+        },
+        {
+          "source": "lms",
+          "event_id": "LMS-002-V2",
+          "local_student_id": "lms:101",
+          "course_id": "COURSE-01",
+          "fact_key": "assignment:HW-02",
+          "source_version": 2,
+          "event_time": "2026-12-10T09:00:00+03:00",
+          "payload": {
+            "kind": "assignment",
+            "assignment_id": "HW-02",
+            "mandatory": true,
+            "due_at": "2026-12-02T10:00:00+03:00",
+            "submitted": true,
+            "submitted_at": "2026-12-09T12:00:00+03:00"
+          }
+        }
+      ]
+    },
+    "notifications_timeout": {
+      "mode": "timeout",
+      "timeout_seconds": 2
+    },
+    "notifications_ok": {
+      "mode": "ok"
+    },
+    "accept_then_timeout": {
+      "mode": "accept_then_timeout_once",
+      "deduplicate_by": "message_id"
+    },
+    "ut_boundary": {
+      "override_assignment_id": "HW-02",
+      "due_at": "2026-12-03T10:00:00+03:00",
+      "times": [
+        "2026-12-10T10:00:00+03:00",
+        "2026-12-10T10:00:01+03:00"
+      ],
+      "expected": [
+        "clear",
+        "triggered"
+      ]
+    }
+  },
+  "support_request": {
+    "action_id": "ACT-001",
+    "expected_version": 1,
+    "help_type": "consultation",
+    "message": "Давай разберем задания и согласуем план"
+  },
+  "expected_baseline": [
+    {
+      "case_id": "CASE-001",
+      "enrollment_id": "ENR-001",
+      "status": "new",
+      "version": 1,
+      "rule_codes": [
+        "R1"
+      ]
+    },
+    {
+      "case_id": "CASE-002",
+      "enrollment_id": "ENR-002",
+      "status": "new",
+      "version": 1,
+      "rule_codes": [
+        "R3"
+      ]
+    }
+  ],
+  "expected_support": {
+    "action_id": "ACT-001",
+    "case_id": "CASE-001",
+    "case_version": 2,
+    "message_id": "MSG-ACT-001",
+    "recipient": "demo:ST-001",
+    "accepted_messages": 1
+  }
+}
